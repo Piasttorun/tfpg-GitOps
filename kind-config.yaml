@@ -1,0 +1,31 @@
+# Stage 0 — local multi-node cluster.
+# One control-plane + two workers so scheduling decisions are actually
+# visible (a single-node cluster hides that entirely — everything just
+# lands on the one node).
+#
+# Stage 1 addition — ingress support:
+#   extraPortMappings publishes host ports 80/443 through to this node's
+#   container (the first hop of Windows -> WSL2 -> Docker -> node -> Service
+#   -> Pod). The node-labels patch tags this node "ingress-ready=true",
+#   which is the nodeSelector the official kind ingress-nginx controller
+#   manifest looks for to decide which node to schedule itself on.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: platform
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
+  - role: worker
+  - role: worker
