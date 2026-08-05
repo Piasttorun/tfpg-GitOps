@@ -42,3 +42,7 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Claude Code: settings.json (shared allowlist etc.) is tracked; this file
+# holds personal, per-command approvals and shouldn't be shared/committed.
+.claude/settings.local.json

@@ -1,0 +1,11 @@
+# Stage 0 — local multi-node cluster.
+# One control-plane + two workers so scheduling decisions are actually
+# visible (a single-node cluster hides that entirely — everything just
+# lands on the one node).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: platform
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
